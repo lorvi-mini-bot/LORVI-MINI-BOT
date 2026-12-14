@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b1d">
+  <title>LORVI MINI BOT • Pair Device</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0812;
+      --panel: rgba(24, 17, 38, .82);
+      --purple: #a879ff;
+      --pink: #ed9cff;
+      --muted: #b9adc9;
+      --line: rgba(201, 163, 255, .2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh; margin: 0; padding: 28px 16px;
+      display: grid; place-items: center; overflow-x: hidden;
+      font-family: Inter, system-ui, sans-serif; color: #fff;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(129, 75, 220, .24), transparent 42%),
+        radial-gradient(ellipse at 85% 80%, rgba(218, 104, 255, .17), transparent 40%),
+        linear-gradient(145deg, #090710, #160d25 55%, #0b0812);
+    }
+    body::before, body::after {
+      content: ""; position: fixed; width: 360px; height: 360px; border-radius: 50%;
+      filter: blur(90px); opacity: .22; pointer-events: none; z-index: -1;
+      animation: drift 13s ease-in-out infinite alternate;
+    }
+    body::before { background: #873cff; top: -170px; left: -140px; }
+    body::after { background: #d64bff; bottom: -190px; right: -130px; animation-delay: -5s; }
+    .shell { width: min(100%, 470px); animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+    .brand { text-align: center; margin-bottom: 22px; }
+    .avatar-wrap {
+      width: 116px; height: 116px; margin: 0 auto 15px; padding: 4px;
+      border-radius: 32px; position: relative;
+      background: linear-gradient(135deg, #f0c2ff, #9660ff, #5632a0);
+      box-shadow: 0 0 34px rgba(174, 112, 255, .35);
+      animation: float 4s ease-in-out infinite;
+    }
+    .avatar-wrap::after {
+      content: ""; position: absolute; inset: -8px; border: 1px solid rgba(210, 171, 255, .35);
+      border-radius: 38px; animation: halo 3.4s ease-out infinite;
+    }
+    .avatar { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; display: block; }
+    .brand h1 { margin: 0; font-size: clamp(26px, 7vw, 34px); font-weight: 900; letter-spacing: .11em; }
+    .brand h1 span { color: #c79cff; text-shadow: 0 0 22px rgba(177, 117, 255, .55); }
+    .brand p { margin: 8px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+    .card {
+      position: relative; overflow: hidden; padding: clamp(22px, 6vw, 32px);
+      border: 1px solid var(--line); border-radius: 26px;
+      background: linear-gradient(145deg, rgba(35, 25, 52, .9), var(--panel));
+      box-shadow: 0 24px 80px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.06);
+      backdrop-filter: blur(18px);
+    }
+    .card::before {
+      content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+      background: linear-gradient(90deg, transparent, #d8b5ff, transparent);
+    }
+    .eyebrow { color: #caa7ff; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h2 { margin: 9px 0 8px; font-size: 23px; letter-spacing: -.04em; }
+    .desc { margin: 0 0 24px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    label { display: block; margin-bottom: 9px; font-size: 12px; color: #e8ddf5; font-weight: 700; }
+    .input-row { display: flex; flex-direction: column; gap: 12px; }
+    input {
+      display: block; width: 100%; min-width: 0; height: 58px;
+      padding: 0 17px; border: 1px solid rgba(202, 167, 255, .32);
+      border-radius: 14px; outline: none;
+      background: rgba(8, 6, 14, .82); color: white;
+      font: 600 16px Inter, sans-serif; letter-spacing: .04em;
+      transition: .2s ease; -webkit-appearance: none; appearance: none;
+    }
+    input::placeholder { color: #81748f; }
+    input:focus { border-color: #bd91ff; box-shadow: 0 0 0 4px rgba(169, 121, 255, .13); }
+    button {
+      width: 100%; min-height: 54px; padding: 0 17px; border: 0; border-radius: 14px;
+      color: #170d25; font: 800 12px Inter, sans-serif; letter-spacing: .06em;
+      background: linear-gradient(135deg, #e8c6ff, #a879ff 70%, #9261ed);
+      box-shadow: 0 8px 24px rgba(157, 101, 255, .25);
+      cursor: pointer; transition: transform .2s ease, filter .2s ease, opacity .2s ease;
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    button:active { transform: translateY(0); }
+    button:disabled { cursor: wait; opacity: .65; transform: none; }
+    .hint { margin: 10px 2px 0; color: #92859f; font-size: 11px; line-height: 1.6; }
+    .result {
+      display: none; margin-top: 20px; padding: 17px; border-radius: 17px;
+      border: 1px solid rgba(180, 135, 255, .25); background: rgba(9, 6, 16, .6);
+      text-align: center; animation: rise .35s ease both;
+    }
+    .result.show { display: block; }
+    .result-title { color: #cbb0ff; font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+    .code {
+      display: inline-block; margin: 11px 0 5px; padding: 10px 14px;
+      border: 1px dashed rgba(205, 169, 255, .55); border-radius: 12px;
+      color: #fff; font-size: 25px; font-weight: 900; letter-spacing: .17em;
+      cursor: pointer; user-select: all;
+    }
+    .copy-note { color: #9d91aa; font-size: 11px; }
+    .status { min-height: 20px; margin-top: 14px; color: #cbb9dc; font-size: 12px; line-height: 1.5; }
+    .status.error { color: #ff9cae; }
+    .status.success { color: #9de8c3; }
+    .loader { display: none; width: 19px; height: 19px; margin: 13px auto 0; border: 2px solid rgba(255,255,255,.2); border-top-color: #d9baff; border-radius: 50%; animation: spin .75s linear infinite; }
+    .loader.show { display: block; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    .step { padding: 11px 7px; border: 1px solid rgba(202,167,255,.12); border-radius: 12px; background: rgba(255,255,255,.025); text-align: center; }
+    .step b { display: block; margin-bottom: 5px; color: #d5b7ff; font-size: 11px; }
+    .step span { color: #9c90a9; font-size: 10px; line-height: 1.4; }
+    footer { margin-top: 18px; text-align: center; color: #786d85; font-size: 10px; letter-spacing: .08em; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+    @keyframes halo { 0% { transform: scale(.96); opacity: .65; } 100% { transform: scale(1.18); opacity: 0; } }
+    @keyframes drift { to { transform: translate(55px, 35px) scale(1.15); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 390px) {
+      .steps { gap: 5px; }
+      .step { padding: 10px 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="avatar-wrap">
+        <img class="avatar" src="https://res.cloudinary.com/fiv4xwka/image/upload/v1797249322/lorvi-mini-bot-avatar.png" alt="LORVI MINI BOT avatar">
+      </div>
+      <h1>LORVI <span>MINI BOT</span></h1>
+      <p>WhatsApp Pairing Portal</p>
+    </header>
+
+    <section class="card" aria-labelledby="heading">
+      <div class="eyebrow">Secure device connection</div>
+      <h2 id="heading">Connect your WhatsApp</h2>
+      <p class="desc">Enter your WhatsApp number with its country code. Your pairing code will appear here.</p>
+
+      <form id="pair-form">
+        <label for="number">WhatsApp phone number</label>
+        <div class="input-row">
+          <input id="number" name="number" type="tel" inputmode="numeric" pattern="[0-9]*"
+                 autocomplete="tel" placeholder="Enter number e.g. 94771234567"
+                 maxlength="15" aria-label="WhatsApp number with country code"
+                 aria-describedby="number-hint" required>
+          <button id="submit" type="submit">GET CODE&nbsp; ↗</button>
+        </div>
+        <p class="hint" id="number-hint">Enter your full number with country code. Example: 94771234567. Do not add + or spaces.</p>
+      </form>
+
+      <div class="loader" id="loader" aria-label="Loading"></div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="result" id="result">
+        <div class="result-title">YOUR PAIRING CODE</div>
+        <button type="button" class="code" id="code-button" aria-label="Copy pairing code">--------</button>
+        <div class="copy-note" id="copy-note">Tap the code to copy it</div>
+      </div>
+
+      <div class="steps" aria-label="Pairing instructions">
+        <div class="step"><b>01 · ENTER</b><span>Type your number</span></div>
+        <div class="step"><b>02 · COPY</b><span>Copy the code</span></div>
+        <div class="step"><b>03 · LINK</b><span>Use Linked Devices</span></div>
+      </div>
+    </section>
+    <footer>POWERED BY LORVI MINI BOT · KEEP YOUR CODE PRIVATE</footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
+  <script>
+    const form = document.getElementById("pair-form");
+    const numberInput = document.getElementById("number");
+    const submitButton = document.getElementById("submit");
+    const loader = document.getElementById("loader");
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+    const codeButton = document.getElementById("code-button");
+    const copyNote = document.getElementById("copy-note");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const number = numberInput.value.replace(/\D/g, "");
+
+      result.classList.remove("show");
+      status.className = "status";
+      status.textContent = "";
+
+      if (number.length < 11 || number.length > 15) {
+        status.classList.add("error");
+        status.textContent = "Please enter a valid number with country code.";
+        numberInput.focus();
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "PLEASE WAIT";
+      loader.classList.add("show");
+      status.textContent = "Requesting your pairing code…";
+
+      try {
+        // Keep the existing backend route and response format unchanged.
+        const { data } = await axios.get(`/code?number=${encodeURIComponent(number)}`);
+        const code = String(data?.code || "").trim();
+
+        if (!code || code.toLowerCase().includes("unavailable")) {
+          throw new Error("The pairing service did not return a code. Please try again.");
+        }
+
+        codeButton.textContent = code;
+        result.classList.add("show");
+        status.className = "status success";
+        status.textContent = "Pairing code received. Keep it private.";
+        copyNote.textContent = "Tap the code to copy it";
+      } catch (error) {
+        status.className = "status error";
+        status.textContent = error.response?.data?.error || error.message || "Could not get a pairing code. Please try again.";
+      } finally {
+        loader.classList.remove("show");
+        submitButton.disabled = false;
+        submitButton.textContent = "GET CODE  ↗";
+      }
+    });
+
+    codeButton.addEventListener("click", async () => {
+      const code = codeButton.textContent.trim();
+      if (!code || code === "--------") return;
+      try {
+        await navigator.clipboard.writeText(code);
+        copyNote.textContent = "✓ Copied to clipboard";
+      } catch {
+        copyNote.textContent = "Select and copy the code manually";
+      }
+    });
+  </script>
+</body>
+</html>
