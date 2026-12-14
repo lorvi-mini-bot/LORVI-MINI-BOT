@@ -4,9 +4,9 @@
 const mega = require("megajs");
 const auth = {
   // මෙතැන ඔබගේ MEGA ගිණුමේ email ලිපිනය යොදන්න.
-  email: "Enter your mega email",
+  email: "thiefunkown@gmail.com",
   // මෙතැන MEGA ගිණුමේ password එක යොදන්න. එය කිසිවෙකුට යවන්න එපා.
-  password: "Enter your mega password",
+  password: "Asheni@0428",
   // MEGA සම්බන්ධතාවයට භාවිතා කරන browser user-agent අගය (සාමාන්‍යයෙන් වෙනස් කිරීමට අවශ්‍ය නැත).
   userAgent:
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.135 Safari/537.36 Edge/12.246",
