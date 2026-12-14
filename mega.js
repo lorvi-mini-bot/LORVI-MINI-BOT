@@ -3,8 +3,8 @@ const mega = require("megajs");
 // Set MEGA_EMAIL and MEGA_PASSWORD in your hosting environment.
 // Never place your real MEGA credentials in this file or upload them publicly.
 const auth = {
-  email: process.env.MEGA_EMAIL,
-  password: process.env.MEGA_PASSWORD,
+  email: process.env.thiefunkown@gmail.com,
+  password: process.env.Asheni@0428,
   userAgent:
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
 };
